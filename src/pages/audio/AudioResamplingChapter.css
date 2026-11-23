@@ -1,0 +1,18 @@
+.audio-resampler-buffer [data-buffer-status='history'],
+.audio-resampler-key [data-buffer-status='history'] { --buffer-color: var(--audio-packaged); }
+.audio-resampler-buffer [data-buffer-status='ahead'],
+.audio-resampler-key [data-buffer-status='ahead'] { --buffer-color: var(--audio-pcm); }
+.audio-resampler-buffer [data-buffer-status='future'],
+.audio-resampler-key [data-buffer-status='future'] { --buffer-color: var(--text); }
+.audio-resampler-buffer [data-buffer-status='released'],
+.audio-resampler-key [data-buffer-status='released'] { --buffer-color: var(--border); }
+.audio-resampler-buffer [data-buffer-status='output'],
+.audio-resampler-key [data-buffer-status='output'] { --buffer-color: var(--audio-physical); }
+.audio-resampler-buffer [data-buffer-status] line { stroke: var(--buffer-color); stroke-width: 1.6; }
+.audio-resampler-buffer [data-buffer-status] circle { fill: var(--buffer-color); }
+.audio-resampler-buffer [data-buffer-status='future'] line { stroke-dasharray: 2 3; }
+.audio-resampler-buffer [data-buffer-status='future'] circle { fill: none; stroke: var(--buffer-color); }
+.audio-resampler-key li[data-buffer-status]::before { border-color: var(--buffer-color); }
+.audio-resampler-key li[data-buffer-status='future']::before { border-top-style: dashed; }
+.audio-resampler-key li.resampler-support-key::before { border-color: var(--audio-physical); border-top-style: dotted; }
+.resampler-support { fill: var(--audio-physical); fill-opacity: .16; stroke: var(--audio-physical); stroke-opacity: .55; stroke-dasharray: 2 3; }

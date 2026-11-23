@@ -1,0 +1,18 @@
+.audio-compression-lab .audio-dsp-charts { margin-bottom: 0; }
+
+.audio-compression-lab .audio-dsp-controls select { text-overflow: ellipsis; }
+
+.audio-compression-lab code { overflow-wrap: anywhere; }
+
+.audio-compression-allocation { min-width: 0; }
+
+.audio-compression-lab .audio-compression-allocation [data-trace='secondary'] { --audio-dsp-trace: var(--audio-encoded); }
+
+.audio-compression-bits code { color: var(--audio-encoded); }
+
+.audio-compression-terms { display: grid; gap: 12px; max-width: 78ch; }
+
+.audio-compression-terms dd,
+.audio-compression-bits dd { margin: 3px 0 0; }
+
+.audio-compression-bits dt:not(:first-child) { margin-top: 8px; }

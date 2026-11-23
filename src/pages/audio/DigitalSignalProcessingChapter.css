@@ -1,0 +1,235 @@
+.audio-dsp-lab {
+  padding: clamp(12px, 2.5vw, 21px);
+  margin: 13px 0;
+  --audio-dsp-input: var(--audio-packaged);
+  --audio-dsp-output: var(--audio-pcm);
+  --audio-dsp-target: var(--audio-physical);
+}
+
+.audio-dsp-controls,
+.audio-dsp-charts {
+  display: grid;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.audio-dsp-controls {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 158px), 1fr));
+}
+
+.audio-dsp-charts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+.audio-dsp-controls label,
+.audio-dsp-inspect {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  color: var(--text-h);
+  font-weight: 650;
+}
+
+.audio-dsp-controls label span,
+.audio-dsp-inspect span {
+  color: var(--text);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.audio-dsp-controls input,
+.audio-dsp-controls select,
+.audio-dsp-inspect input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 1px 0 0;
+}
+
+.audio-dsp-controls input,
+.audio-dsp-inspect input { min-height: 25px; }
+.audio-dsp-controls select { min-height: 36px; padding: 3px 7px; }
+.audio-dsp-inspect { max-width: 420px; }
+
+.audio-dsp-lab .audio-trace-controls { margin: 0 0 12px; }
+
+.audio-dsp-figure {
+  min-width: 0;
+  margin: 0 0 9px;
+}
+
+.audio-dsp-figure figcaption {
+  margin-bottom: 5px;
+  color: var(--text-h);
+  font-weight: 650;
+}
+
+.audio-dsp-figure figcaption span,
+.audio-dsp-key {
+  font-weight: 400;
+  color: var(--text);
+}
+
+.audio-dsp-plot {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--audio-surface);
+  fill: var(--text-h);
+  font-size: 13px;
+}
+
+.audio-dsp-gridline { stroke: var(--border); }
+.audio-dsp-marker { stroke: var(--text); stroke-dasharray: 3 3; }
+
+.audio-dsp-lab [data-trace='input'] { --audio-dsp-trace: var(--audio-dsp-input); }
+.audio-dsp-lab [data-trace='output'] { --audio-dsp-trace: var(--audio-dsp-output); }
+.audio-dsp-lab [data-trace='target'] { --audio-dsp-trace: var(--audio-dsp-target); }
+.audio-dsp-lab [data-trace='secondary'] { --audio-dsp-trace: var(--text-h); }
+
+.audio-dsp-trace path,
+.audio-dsp-trace line {
+  stroke: var(--audio-dsp-trace);
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.audio-dsp-trace circle { fill: var(--audio-dsp-trace); }
+.audio-dsp-trace[data-trace='input'] path,
+.audio-dsp-trace[data-trace='input'] line { stroke-dasharray: 6 3; }
+.audio-dsp-trace[data-trace='target'] path,
+.audio-dsp-trace[data-trace='target'] line { stroke-dasharray: 2 2; }
+.audio-dsp-trace[data-trace='secondary'] path,
+.audio-dsp-trace[data-trace='secondary'] line { stroke-dasharray: 6 2 2 2; }
+
+.audio-dsp-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding: 0;
+  margin: 5px 0 0;
+  list-style: none;
+  font-size: 0.8rem;
+}
+
+.audio-dsp-key li::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  margin-right: 6px;
+  border-top: 2px solid var(--audio-dsp-trace);
+  vertical-align: 0.18em;
+}
+
+.audio-dsp-key li[data-trace='input']::before { border-top-style: dashed; }
+.audio-dsp-key li[data-trace='target']::before { border-top-style: dotted; }
+.audio-dsp-key li[data-trace='secondary']::before { border-top-style: dashed; }
+
+.audio-dsp-output {
+  display: block;
+  margin: 5px 0 11px;
+  color: var(--text-h);
+  font-variant-numeric: tabular-nums;
+}
+
+.audio-dsp-products {
+  width: 100%;
+  max-width: 620px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.audio-dsp-products caption { text-align: left; font-weight: 700; }
+.audio-dsp-products th,
+.audio-dsp-products td {
+  border-bottom: 1px solid var(--border);
+  padding: 5px clamp(2px, 1vw, 9px);
+  text-align: left;
+}
+.audio-dsp-products tr[data-edge='true'] { background: var(--audio-surface); }
+
+.audio-transform-zoom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.audio-spectrogram {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-rows: clamp(155px, 28vw, 275px) 33px;
+  padding: 8px 14px 0 0;
+  font-size: 0.8rem;
+}
+
+.audio-spectrogram-frequencies,
+.audio-spectrogram-image,
+.audio-spectrogram-times {
+  position: relative;
+}
+
+.audio-spectrogram-frequencies::before {
+  content: 'kHz';
+  position: absolute;
+  right: 17px;
+  top: 50%;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.audio-spectrogram-frequencies span,
+.audio-spectrogram-times span {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.audio-spectrogram-frequencies span {
+  right: 5px;
+  transform: translateY(-50%);
+}
+
+.audio-spectrogram-image canvas,
+.audio-spectrogram-image svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.audio-spectrogram-image canvas { image-rendering: pixelated; }
+
+.audio-spectrogram-image line {
+  stroke: white;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.audio-spectrogram-times { grid-column: 2; }
+.audio-spectrogram-times span { transform: translateX(-50%); }
+
+.audio-spectrogram-times::after {
+  content: 'Time (ms)';
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.audio-spectrogram-key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 5px 0;
+  font-size: 0.8rem;
+}
+
+.audio-spectrogram-key span:first-child {
+  width: min(34%, 150px);
+  height: 0.75em;
+  border: 1px solid var(--border);
+}

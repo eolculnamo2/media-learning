@@ -1,0 +1,81 @@
+.aac-chapter .aac-lab {
+  display: grid;
+  gap: 12px;
+  padding: clamp(12px, 2.5vw, 20px);
+  margin: 12px 0;
+  min-width: 0;
+}
+
+.aac-chapter .aac-lab label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.aac-chapter .aac-lab input,
+.aac-chapter .aac-lab select,
+.aac-chapter .aac-lab textarea {
+  min-width: 0;
+  max-width: 100%;
+  width: max-content;
+  padding: 5px 8px;
+}
+
+.aac-chapter .aac-lab input:not([type="file"]),
+.aac-chapter .aac-lab textarea {
+  width: 100%;
+  font-family: var(--mono, monospace);
+}
+
+.aac-chapter .aac-lab textarea {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  resize: vertical;
+}
+
+.aac-chapter .aac-lab p { margin: 0; overflow-wrap: anywhere; }
+.aac-chapter .aac-field-map { min-width: 0; }
+.aac-chapter .aac-field-focus { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.aac-chapter .aac-field-focus svg { display: block; width: 100%; height: 26px; margin-bottom: 7px; }
+.aac-chapter .aac-field-focus rect { stroke: var(--bg); stroke-width: 2; }
+.aac-chapter .aac-bit-active { fill: var(--audio-encoded); }
+.aac-chapter .aac-bit-0 { fill: color-mix(in srgb, var(--audio-packaged) 28%, var(--bg)); }
+.aac-chapter .aac-bit-1 { fill: color-mix(in srgb, var(--audio-packaged) 55%, var(--bg)); }
+.aac-chapter .aac-table-scroll { overflow-x: auto; margin-bottom: 12px; max-width: 100%; }
+.aac-chapter .aac-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.aac-chapter .aac-table th, .aac-chapter .aac-table td { border-bottom: 1px solid var(--border); padding: 6px 9px; text-align: left; vertical-align: top; }
+.aac-chapter .aac-table th { color: var(--text-h); overflow-wrap: anywhere; }
+.aac-chapter .aac-table td { font-variant-numeric: tabular-nums; }
+.aac-chapter .aac-table td code { white-space: nowrap; }
+.aac-chapter .aac-table thead, .aac-chapter .aac-table [data-focused="true"] { background: var(--audio-surface); }
+.aac-chapter .aac-table [data-focused="true"] > th:first-child { box-shadow: inset 3px 0 var(--audio-encoded); }
+.aac-chapter .aac-comparison { min-width: 570px; }
+.aac-chapter .aac-comparison th { min-width: 100px; }
+.aac-chapter .aac-readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; margin: 0; }
+.aac-chapter .aac-readout > div { min-width: 0; padding: 7px 9px; background: var(--audio-surface); border-radius: 7px; }
+.aac-chapter .aac-readout dt { color: var(--text-h); font-weight: 700; }
+.aac-chapter .aac-readout dd { margin: 0; overflow-wrap: anywhere; }
+.aac-chapter .aac-readout dd ol { margin: 0; padding-left: 20px; }
+.aac-chapter .aac-issues { padding-left: 20px; margin: 8px 0 0; }
+.aac-chapter .aac-issues [data-issue="invalid"] { color: var(--audio-transport); }
+.aac-chapter .aac-short-controls { display: flex; flex-wrap: wrap; gap: 12px; }
+.aac-chapter .aac-plot-scroll { overflow-x: auto; }
+.aac-chapter .aac-overlap-plot { display: block; min-width: 510px; width: 100%; height: auto; background: var(--audio-surface); }
+.aac-chapter .aac-overlap-plot text { fill: var(--text-h); font-size: 12px; }
+.aac-chapter .aac-overlap-plot [data-emphasis="false"] { opacity: 0.75; }
+.aac-chapter .aac-pcm { fill: var(--audio-pcm); }
+.aac-chapter .aac-trim { fill: var(--audio-physical); }
+.aac-chapter .aac-window { fill: none; stroke: color-mix(in srgb, var(--text-h) 48%, var(--audio-pcm)); stroke-width: 1.3; }
+.aac-chapter .aac-window[data-selected="true"] { stroke: var(--audio-pcm); stroke-width: 3; }
+.aac-chapter .aac-au { fill: color-mix(in srgb, var(--audio-encoded) 23%, var(--bg)); stroke: var(--audio-encoded); }
+.aac-chapter .aac-au[data-selected="true"] { stroke-width: 2.5; }
+.aac-chapter .aac-grid { stroke: var(--border); stroke-dasharray: 3 3; }
+.aac-chapter .aac-division { stroke: var(--bg); stroke-width: 2; }
+.aac-chapter .aac-legend { padding: 0; }
+.aac-chapter .aac-legend-trim { --audio-representation: var(--audio-physical); }
+.aac-chapter .aac-trace-readout h3 { margin: 0 0 6px; color: var(--text-h); }
+.aac-chapter .aac-trace-readout p + p { margin-top: 6px; }

@@ -1,0 +1,15 @@
+.audio-quality-levels caption {
+  padding-bottom: 6px;
+  text-align: left;
+}
+
+.audio-quality-levels th,
+.audio-quality-levels td {
+  padding: 5px;
+}
+
+@media (max-width: 500px) {
+  .audio-quality-levels {
+    font-size: 0.79rem;
+  }
+}

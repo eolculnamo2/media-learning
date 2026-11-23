@@ -11,6 +11,7 @@ import { ManifestExplorerPage } from './pages/ManifestExplorerPage'
 import { ContainersPage } from './pages/ContainersPage'
 import { ColorSciencePage } from './pages/ColorSciencePage'
 import { FFmpegPage } from './pages/FFmpegPage'
+import { AudioChapterPage, AudioIndexRedirect, AudioReferencePage } from './pages/audio/AudioReferencePage'
 import {
   AbrLadderPage,
   BoxTreePage,
@@ -102,6 +103,7 @@ function Layout({ children }: { children: ReactNode }) {
           <Link to="/manifests">DASH & HLS manifests</Link>
           <Link to="/containers">Container formats</Link>
           <Link to="/color-science">Video color science</Link>
+          <Link to="/audio">Audio engineering</Link>
           <Link to="/ffmpeg">FFmpeg</Link>
         </div>
       </nav>
@@ -184,6 +186,10 @@ function App() {
         <Route path="/manifests" element={<ManifestExplorerPage />} />
         <Route path="/containers" element={<ContainersPage />} />
         <Route path="/color-science" element={<ColorSciencePage />} />
+        <Route path="/audio" element={<AudioReferencePage />}>
+          <Route index element={<AudioIndexRedirect />} />
+          <Route path=":chapterSlug" element={<AudioChapterPage />} />
+        </Route>
         <Route path="/ffmpeg" element={<FFmpegPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

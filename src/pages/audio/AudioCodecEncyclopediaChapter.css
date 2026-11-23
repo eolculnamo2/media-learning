@@ -1,0 +1,115 @@
+.audio-codec-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 10px 14px;
+  margin: 14px 0;
+}
+
+.audio-codec-controls label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-h);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.audio-codec-controls :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 5px 8px;
+}
+
+.audio-codec-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.audio-codec-results > li {
+  overflow-wrap: anywhere;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.audio-codec-results a[aria-current] { font-weight: 750; }
+
+.audio-codec-scenario-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.audio-codec-scenario-results > li { padding: 9px; }
+.audio-codec-scenario-results > li > a,
+.audio-codec-evidence { display: block; }
+
+.audio-codec-evidence {
+  color: var(--text-h);
+  font-size: 0.73rem;
+  font-weight: 750;
+  margin-bottom: 3px;
+}
+
+.audio-codec-citations {
+  display: grid;
+  gap: 3px;
+  padding: 0;
+  margin: 6px 0 0;
+  list-style: none;
+  font-size: 0.77em;
+}
+
+.audio-codec-table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.audio-codec-table caption {
+  caption-side: bottom;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.audio-codec-table :is(th, td) {
+  padding: clamp(5px, 1.2vw, 12px);
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.audio-codec-table th {
+  color: var(--text-h);
+  background: var(--audio-surface);
+}
+
+.audio-codec-table thead th:first-child { width: 21%; }
+
+.audio-codec-record h3 {
+  margin: 0 0 4px;
+  color: var(--text-h);
+  scroll-margin-top: calc(var(--audio-primary-nav-height) + var(--audio-mobile-nav-height) + 13px);
+}
+
+.audio-codec-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 10px;
+}
+
+.audio-codec-facts > div {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.audio-codec-facts dt { margin-bottom: 6px; }

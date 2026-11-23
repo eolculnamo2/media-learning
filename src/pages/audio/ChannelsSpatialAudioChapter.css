@@ -1,0 +1,135 @@
+.audio-spatial-lab { min-width: 0; }
+.audio-spatial-controls,
+.audio-spatial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 9px 12px;
+  padding: 10px clamp(12px, 2.4vw, 20px) 0;
+}
+.audio-spatial-controls label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text-h);
+  font-weight: 700;
+}
+.audio-spatial-controls :is(input, select, button),
+.audio-spatial-actions button {
+  min-height: 36px;
+  padding: 5px 8px;
+  max-width: 100%;
+}
+.audio-spatial-controls input { width: 8rem; }
+.audio-spatial-controls:first-child { padding-top: 15px; }
+.audio-spatial-actions { padding-bottom: 8px; }
+.audio-spatial-actions button[aria-pressed=true],
+.audio-compatibility-stages button[aria-pressed=true] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--bg) 87%, var(--accent));
+  color: var(--text-h);
+}
+.audio-spatial-figure {
+  margin: 0;
+  padding: 10px 14px 12px;
+  background: var(--audio-surface);
+  text-align: center;
+}
+.audio-spatial-figure figcaption { font-size: 0.78rem; }
+.audio-speaker-map {
+  display: block;
+  width: min(100%, 350px);
+  margin: 0 auto;
+}
+.audio-spatial-scroll {
+  overflow-x: auto;
+  background: var(--audio-surface);
+  border-top: 1px solid var(--border);
+}
+.audio-spatial-scroll:focus-visible { outline-offset: -3px; }
+.audio-spatial-scroll svg { display: block; }
+.audio-spatial-lab svg text { fill: var(--text-h); font-size: 12px; }
+.audio-speaker-node {
+  fill: var(--bg);
+  stroke: var(--border);
+}
+.audio-speaker-listener { fill: var(--text-h); }
+.audio-speaker-wire { stroke: var(--border); fill: none; stroke-width: 1.5; }
+.audio-spatial-lab [data-selected=true] :is(.audio-speaker-node, .audio-speaker-wire) {
+  stroke: var(--audio-pcm);
+  stroke-width: 2.5;
+}
+.audio-spatial-lab [data-audible=false] :is(.audio-speaker-node, .audio-speaker-wire) {
+  stroke-dasharray: 3 3;
+}
+.audio-spatial-lab [data-audible=false]:not([data-selected=true]) { opacity: 0.64; }
+.audio-spatial-readout { overflow-wrap: anywhere; }
+.audio-spatial-readout :is(.audio-channel-status, .audio-matrix-sum, .audio-compatibility-outcome) {
+  color: var(--text-h);
+  font-variant-numeric: tabular-nums;
+}
+.audio-matrix-table {
+  border-collapse: collapse;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+}
+.audio-matrix-table caption {
+  padding: 7px 9px;
+  text-align: left;
+}
+.audio-matrix-table :is(th, td) {
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--border);
+}
+.audio-matrix-table th {
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text-h);
+}
+.audio-matrix-table tr[data-selected=true] {
+  background: color-mix(in srgb, var(--bg) 88%, var(--audio-pcm));
+}
+.audio-matrix-table input {
+  width: 78px;
+  min-height: 34px;
+  padding: 4px;
+}
+.audio-matrix-table input:disabled { opacity: 0.6; }
+.audio-matrix-nominal { fill: color-mix(in srgb, var(--bg) 88%, var(--audio-pcm)); }
+.audio-matrix-bar { fill: var(--audio-pcm); }
+.audio-matrix-bar[data-over=true] { fill: var(--audio-physical); }
+.audio-matrix-error,
+.audio-spatial-lab .audio-matrix-result[data-clips=true] dt { color: var(--audio-physical); }
+.audio-section p.audio-spatial-after-lab { margin-top: 12px; }
+.audio-compatibility-stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr));
+  gap: 7px;
+  padding: 10px clamp(12px, 2.4vw, 20px);
+  margin: 10px 0 0;
+  list-style: none;
+  background: var(--audio-surface);
+  border-block: 1px solid var(--border);
+}
+.audio-compatibility-stages button {
+  display: grid;
+  gap: 3px;
+  place-content: center;
+  width: 100%;
+  min-height: 64px;
+  height: 100%;
+  padding: 5px;
+  text-align: center;
+}
+.audio-compatibility-stages strong { color: var(--audio-pcm); }
+.audio-compatibility-stages [data-status=Stop] strong { color: var(--audio-physical); }
+.audio-compatibility-stages [data-status=Blocked] strong { color: var(--text); }
+
+@media (forced-colors: active) {
+  .audio-speaker-wire, .audio-speaker-node { stroke: CanvasText; }
+  .audio-spatial-lab [data-selected=true] :is(.audio-speaker-node, .audio-speaker-wire) { stroke: Highlight; }
+  .audio-matrix-bar { fill: CanvasText; }
+  .audio-matrix-bar[data-over=true] { fill: Highlight; }
+}

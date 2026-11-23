@@ -1,0 +1,12 @@
+.audio-ffmpeg-controls { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.audio-ffmpeg-controls input { display: block; width: 100%; margin-top: 6px; }
+.audio-ffmpeg-bytes { width: min(100%, 530px); display: block; margin: 4px 0; }
+.audio-ffmpeg-table { overflow: auto; padding: 0 12px 12px; }
+.audio-ffmpeg-table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.audio-ffmpeg-table caption { text-align: left; font-weight: 700; padding: 6px 0; }
+.audio-ffmpeg-table th, .audio-ffmpeg-table td { padding: 4px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.audio-ffmpeg-table th { white-space: nowrap; }
+.audio-ffmpeg-stages { padding-left: 24px; }
+.audio-ffmpeg-stages h3 { margin: 16px 0 4px; color: var(--text-h); }
+.audio-ffmpeg-command { display: block; margin: 12px 0; padding: 12px; background: var(--audio-surface); overflow-wrap: anywhere; }
+.audio-ffmpeg-probe-commands { display: grid; gap: 5px; overflow-wrap: anywhere; padding-left: 24px; }

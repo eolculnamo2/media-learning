@@ -1,0 +1,132 @@
+.audio-engineering-lab {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: clamp(10px, 2vw, 18px);
+  background: var(--audio-surface);
+}
+
+.audio-engineering-controls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.audio-engineering-controls label {
+  display: grid;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.88rem;
+}
+
+.audio-engineering-controls label:has(input[type='checkbox']) {
+  display: flex;
+  align-self: center;
+}
+
+.audio-engineering-lab :is(button, input, select, summary),
+.audio-engineering-cases summary {
+  max-width: 100%;
+}
+
+.audio-engineering-lab :is(button, input, select) {
+  font: inherit;
+}
+
+.audio-engineering-chart {
+  max-width: 680px;
+  margin: 15px 0;
+}
+
+.audio-engineering-chart svg {
+  display: block;
+  width: 100%;
+}
+
+.audio-engineering-svg-text { fill: var(--bg); font-size: 11px; }
+.audio-engineering-svg-label { fill: var(--text); font-size: 10px; }
+
+.audio-engineering-scroll,
+.audio-engineering-lab pre,
+.audio-engineering-cases pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.audio-engineering-table {
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.audio-engineering-table tr:is([data-changed='true'], [data-selected='true']) th {
+  box-shadow: inset 3px 0 var(--audio-physical);
+}
+
+.audio-engineering-cases details {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.audio-engineering-cases dt { font-weight: 650; }
+.audio-engineering-cases dd { margin: 3px 0 10px; }
+
+.audio-workbench-settings {
+  margin: 14px 0;
+}
+
+.audio-workbench-settings summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.audio-workbench-settings .audio-engineering-controls {
+  margin-top: 12px;
+}
+
+.audio-workbench input[type='number'] {
+  max-width: 13ch;
+}
+
+.audio-engineering-index {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+}
+
+.audio-workbench-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.audio-workbench-views button[aria-pressed='true'] {
+  color: var(--bg);
+  background: var(--audio-packaged);
+  border-color: var(--audio-packaged);
+}
+
+.audio-workbench-selection {
+  margin: 12px 0;
+  padding: 8px 10px;
+  border-inline-start: 3px solid var(--audio-physical);
+}
+
+.audio-workbench-selection p {
+  margin: 3px 0 0;
+}
+
+.audio-workbench-summary {
+  font-variant-numeric: tabular-nums;
+}
+
+#audio-workbench-panel {
+  min-width: 0;
+}
+
+#audio-workbench-panel > h3 {
+  margin: 16px 0 8px;
+}

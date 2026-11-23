@@ -1,0 +1,21 @@
+.audio-playback-ring-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .5rem 1rem;
+}
+
+.audio-playback-ring-readout > div {
+  border: 1px solid var(--border-color, #35425b);
+  padding: .5rem .75rem;
+  border-radius: .35rem;
+}
+
+.audio-playback-lab .audio-playback-ring-readout p { margin-block: .15rem; }
+.audio-playback-lab figcaption { margin-bottom: .5rem; }
+.audio-playback-lab svg { min-width: 485px; }
+.audio-playback-lab :focus-visible { outline: 2px solid #81ddff; outline-offset: 2px; }
+.audio-playback-ring-track { fill: var(--bg-secondary, #293349); stroke: #7586a5; }
+.audio-playback-read { stroke: currentColor; stroke-width: 2px; }
+.audio-playback-write { stroke: #c5a1ff; stroke-width: 2px; stroke-dasharray: 3 3; }
+.audio-playback-occupancy { fill: none; stroke: #64dabc; stroke-width: 2px; }
+.audio-playback-selection { stroke: currentColor; stroke-dasharray: 3 3; }

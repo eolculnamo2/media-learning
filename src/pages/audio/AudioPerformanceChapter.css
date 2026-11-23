@@ -1,0 +1,92 @@
+.audio-performance-chart {
+  margin: 12px 0;
+  min-width: 0;
+}
+
+.audio-performance-chart figcaption,
+.audio-performance-table caption {
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.audio-performance-scroll {
+  overflow-x: auto;
+}
+
+.audio-performance-scroll svg {
+  min-width: 640px;
+}
+
+.audio-throughput-scroll svg {
+  min-width: 410px;
+}
+
+.audio-latency-wait { fill: var(--audio-packaged); }
+line.audio-latency-wait { stroke: var(--text-h); stroke-dasharray: 3 3; }
+.audio-latency-worker { fill: var(--audio-pcm); }
+.audio-latency-highlight { fill: var(--audio-physical); }
+
+.audio-performance-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-left: 0;
+  margin-top: 6px;
+  list-style: none;
+  font-size: 0.83rem;
+}
+
+.audio-performance-key li::before {
+  display: inline-block;
+  width: 14px;
+  margin-right: 5px;
+  border-top: 4px solid var(--audio-packaged);
+  vertical-align: 0.14em;
+  content: '';
+}
+
+.audio-performance-key [data-kind='worker']::before { border-color: var(--audio-pcm); }
+.audio-performance-key [data-kind='highlight']::before { border-color: var(--audio-physical); }
+.audio-performance-key [data-kind='queue']::before { border-top: 2px dashed var(--text-h); }
+
+.audio-performance-table {
+  max-width: none;
+}
+
+.audio-performance-table tr[data-highlight='true'] {
+  background: var(--audio-surface);
+}
+
+.audio-performance-table tr[data-highlight='true'] th {
+  box-shadow: inset 3px 0 var(--audio-physical);
+}
+
+.audio-throughput-readout {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.audio-throughput-readout div {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) 2fr;
+  align-items: start;
+  gap: 5px 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.audio-throughput-readout dd {
+  margin: 0;
+}
+
+@media (max-width: 500px) {
+  .audio-performance-table th,
+  .audio-performance-table td {
+    font-size: 0.74rem;
+    padding: 4px;
+  }
+
+  .audio-throughput-readout div {
+    grid-template-columns: 1fr;
+  }
+}

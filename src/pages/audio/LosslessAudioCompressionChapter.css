@@ -1,0 +1,21 @@
+.audio-lossless-lab {
+  --audio-dsp-input: var(--audio-pcm);
+  --audio-dsp-output: var(--audio-pcm);
+  --audio-dsp-target: var(--audio-encoded);
+}
+
+.audio-lossless-lab .audio-dsp-trace[data-trace='output'] path {
+  stroke-width: 1.25;
+}
+
+.audio-lossless-distribution rect {
+  fill: var(--audio-dsp-trace);
+}
+
+.audio-lossless-distribution details {
+  margin-top: 0.5rem;
+}
+
+.audio-lossless-lab .audio-dsp-output code {
+  overflow-wrap: anywhere;
+}

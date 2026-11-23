@@ -1,3 +1,4 @@
+import { formatDecimal } from '../exactRational.ts'
 import inventory from './inventory.json' with { type: 'json' }
 import { constantNotes, explanations, overviews, type Explanation } from './content.ts'
 
@@ -156,10 +157,5 @@ export function readStreamTime(timestamp: string, numerator: string, denominator
 }
 
 export function formatSeconds(num: bigint, den: bigint) {
-  const sign = num < 0n ? '−' : ''
-  const absolute = num < 0n ? -num : num
-  const scale = 1_000_000_000_000n
-  const rounded = (absolute * scale + den / 2n) / den
-  const remainder = (rounded % scale).toString().padStart(12, '0').replace(/0+$/, '')
-  return `${sign}${rounded / scale}${remainder ? `.${remainder}` : ''}`
+  return formatDecimal({ numerator: num, denominator: den })
 }

@@ -1,3 +1,6 @@
+import { Link } from 'react-router'
+import { audioCodecSlug } from '../components/audio/audioCodecIndex'
+import { audioChapterHref } from '../components/audio/referenceIndex'
 import { codecs } from '../data/codecs'
 import { BitrateLadderComparison } from '../components/codecs/BitrateLadderComparison'
 import { CodecCard } from '../components/codecs/CodecCard'
@@ -57,6 +60,6 @@ export function CodecsPage() {
 
     <section className="codec-section"><h2>Glossary</h2><dl className="glossary-grid">{glossary.map(([term, def]) => <div key={term}><dt>{term}</dt><dd>{def}</dd></div>)}</dl></section>
 
-    <section className="codec-section"><h2>About these comparisons</h2><p>Codec performance depends heavily on encoder implementation, preset/speed setting, rate control mode, source quality, resolution, frame rate, grain/noise, motion, HDR/SDR, bit depth, chroma format, decode hardware, and player/platform support. Therefore, this page’s charts are educational approximations, not formal benchmark claims. For production, measure on your actual target devices.</p></section>
+    <section className="codec-section"><h2>About these comparisons</h2><p>Codec performance depends heavily on encoder implementation, preset/speed setting, rate control mode, source quality, resolution, frame rate, grain/noise, motion, HDR/SDR, bit depth, chroma format, decode hardware, and player/platform support. Therefore, this page’s charts are educational approximations, not formal benchmark claims. For production, measure on your actual target devices.</p><p>For audio profiles, framing, and decoder configuration, see the <Link to={audioChapterHref(audioCodecSlug)}>Audio Codec Encyclopedia</Link>.</p></section>
   </article>
 }

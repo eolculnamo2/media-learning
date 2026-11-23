@@ -1,0 +1,71 @@
+import { Link } from 'react-router'
+import { ConvolutionLab } from '../../components/audio/ConvolutionLab'
+import { DynamicsLab } from '../../components/audio/DynamicsLab'
+import { FilterLab } from '../../components/audio/FilterLab'
+import { FrequencyTransformLabs } from '../../components/audio/FrequencyTransformLabs'
+import { MdctLab } from '../../components/audio/MdctLab'
+import { audioChapterHref } from '../../components/audio/referenceIndex'
+import { AudioSection } from './AudioSection'
+import './DigitalSignalProcessingChapter.css'
+
+export default function DigitalSignalProcessingChapter() {
+  return (
+    <>
+      <AudioSection id="signal-processing" title="Which part of the signal needs to change?">
+        <p>A recording has low-frequency rumble and occasional peaks that overload the output. A high-pass filter changes the balance between frequencies. A compressor changes its gain in response to the level and recent history of the signal. The waveform shows when the changes happen. A spectrum shows how much of a finite record falls into each frequency bin.</p>
+        <p>An ideal fixed-gain stage gives <var>y</var>[<var>n</var>] = <var>g</var><var>x</var>[<var>n</var>] at sample index <var>n</var>. An amplitude change of +6 dB gives <var>g</var> = 10<sup>6/20</sup> ≈ 1.995. A normalized PCM sample of 0.60 becomes 1.197, which exceeds full scale at a PCM output boundary. A fixed mix adds weighted samples from aligned streams, so two coherent signals can reinforce or cancel. <Link to={audioChapterHref('channels-and-spatial-audio', 'mixing-matrix')}>Inspect the mixing matrix and headroom.</Link></p>
+        <p>Peak normalization measures the largest absolute sample over an interval, then applies one gain to reach the target. A peak of 0.50 raised to 0.80 requires a gain of 1.6 (+4.08 dB). Loudness normalization starts from a programme loudness measurement and can have a separate true-peak constraint. The sample peak can miss a larger peak between samples in the reconstructed waveform. <a href="https://www.itu.int/rec/R-REC-BS.1770-5-202311-I/en">ITU-R BS.1770-5 (2023), Annexes 1 and 2</a></p>
+      </AudioSection>
+
+      <AudioSection id="convolution" title="Convolve a signal with its impulse response">
+        <p>A <strong>linear, time-invariant (LTI)</strong> system obeys superposition, and delaying its input delays its output by the same amount. Apply a unit sample δ[<var>n</var>] to measure its impulse response <var>h</var>[<var>n</var>]. Each input sample scales and shifts a copy of <var>h</var>. Add those copies to produce the output <var>y</var>[<var>n</var>]. A sinusoid at a fixed frequency retains that frequency in steady state, with its amplitude and phase set by the frequency response. <a href="https://www.dsprelated.com/freebooks/filters/Convolution_Representation.html">Julius O. Smith, Introduction to Digital Filters (2007), Convolution Representation</a></p>
+        <p className="audio-math"><var>y</var>[<var>n</var>] = Σ<sub><var>k</var></sub> <var>h</var>[<var>k</var>] <var>x</var>[<var>n</var> − <var>k</var>]</p>
+        <p>For the lab’s finite records of lengths <var>N</var> and <var>M</var>, the full linear convolution spans <var>N</var> + <var>M</var> − 1 output positions. At <var>n</var> = 1 in the smoothing example, the three products are 0.25 × 2, 0.50 × 1, and 0.25 × 0, giving 1.00. The last zero comes from before the record. Keep stepping after the last input sample to see the filter tail. In a stream, preserve the necessary history across block boundaries, or that boundary creates a spurious transient.</p>
+        <ConvolutionLab />
+      </AudioSection>
+
+      <AudioSection id="filter-lab" title="Compare filter response, waveforms, and spectra">
+        <p>A finite impulse response (<strong>FIR</strong>) filter here uses a finite sum of delayed inputs. The moving average uses equal tap weights. The recursive biquads also use delayed outputs and have an infinite impulse response (<strong>IIR</strong>) in general. With fixed coefficients, the normalized biquad computes <var>y</var>[<var>n</var>] = <var>b</var><sub>0</sub><var>x</var>[<var>n</var>] + <var>b</var><sub>1</sub><var>x</var>[<var>n</var>−1] + <var>b</var><sub>2</sub><var>x</var>[<var>n</var>−2] − <var>a</var><sub>1</sub><var>y</var>[<var>n</var>−1] − <var>a</var><sub>2</sub><var>y</var>[<var>n</var>−2]. A stable IIR filter can still ring after an abrupt input, especially at high Q. <a href="https://www.dsprelated.com/freebooks/filters/Time_Domain_Digital_Filter.html">Smith (2007), Time Domain Digital Filter Representations</a></p>
+        <p>Low-pass filters preserve lower frequencies and attenuate high frequencies. High-pass filters do the reverse. Band-pass filters favor a region around a center frequency, and a peaking EQ boosts or cuts that region while returning to unity at DC and Nyquist. In the lab, Q adjusts the shape around the design frequency. At Q = 1/√2, the low-pass and high-pass responses are about −3.01 dB at that frequency. The lab uses cookbook coefficients with the constant-peak-gain choice for band-pass. <a href="https://www.w3.org/TR/2021/NOTE-audio-eq-cookbook-20210608/">W3C Audio EQ Cookbook, Working Group Note (2021), §2</a></p>
+        <FilterLab />
+        <p>The response phase is the shift a steady sinusoid receives, expressed modulo 360° in the readout. Group delay is the negative slope of unwrapped phase, −dφ/dω, with ω in radians per sample and delay in samples. It describes how a narrow band’s envelope shifts when the response is locally smooth. A symmetric five-tap FIR has two samples of delay away from its nulls, or 0.25 ms at 8 kHz. Try the short burst with the band-pass filter and raise Q to see the ringing tradeoff. <a href="https://www.dsprelated.com/freebooks/filters/Phase_Group_Delay.html">Smith (2007), Phase and Group Delay</a></p>
+      </AudioSection>
+
+      <AudioSection id="windows-and-leakage" title="Read a spectrum from a finite record">
+        <p>The discrete Fourier transform (DFT) compares a record of <var>N</var> samples with complex sinusoids at frequencies <var>k</var><var>f</var><sub>s</sub>/<var>N</var>. For the lab’s 8 kHz and 256 samples, <var>k</var> = 8 is exactly 250 Hz. Change the lowest tone to 265.625 Hz and its peak spreads across bins. The rectangular window keeps the measured samples with unit weight. The off-bin tone has a discontinuity at the artificial repeat boundary, which creates <strong>spectral leakage</strong>. Filter startup and a deliberately short burst also spread energy across the spectrum. <a href="https://dsprelated.com/freebooks/sasp/Rectangular_Window.html">Julius O. Smith, Spectral Audio Signal Processing (2011), The Rectangular Window</a></p>
+        <p>A tapered window such as Hann reduces the sidelobes of the measurement window and widens its main lobe. The taper can reveal a weaker tone away from a strong one while making two closely spaced tones harder to separate. Bin spacing is still <var>f</var><sub>s</sub>/<var>N</var>. The filter lab divides the DFT magnitude by <var>N</var> and doubles the positive-frequency bins with a negative-frequency partner. This reads the peak amplitude of a bin-centered tone on the rectangular record. DC and the even-length Nyquist bin have no distinct partner. <a href="https://www.dsprelated.com/freebooks/sasp/Resolving_Sinusoids.html">Smith (2011), Resolving Sinusoids</a></p>
+        <p><Link to={audioChapterHref('digital-signal-processing', 'fft-lab')}>Measure how FFT size and window length affect a spectrum.</Link></p>
+      </AudioSection>
+
+      <FrequencyTransformLabs />
+
+      <AudioSection id="mdct" title="Reconstruct overlapping blocks with an MDCT">
+        <p>What lets an audio encoder use overlapping windows while sending one coefficient per new sample? A <strong>discrete cosine transform</strong> such as the DCT-II represents <var>N</var> real samples with <var>N</var> signed projections on half-sample-shifted cosines. Each basis function spans the block, and an inverse with the matching scale recovers the block. The <strong>modified discrete cosine transform</strong> (MDCT) instead projects <strong>2<var>N</var></strong> windowed samples onto <strong><var>N</var></strong> cosines and advances by <var>N</var> samples. This yields <var>N</var> real coefficients per <var>N</var> new samples in steady state. <a href="https://doi.org/10.1109/T-C.1974.223784">Ahmed, Natarajan, and Rao, IEEE Transactions on Computers 23(1), 1974, pp. 90–93</a> · <a href="https://doi.org/10.1109/ICASSP.1987.1169405">Princen, Johnson, and Bradley, ICASSP 1987, pp. 2161–2164</a></p>
+        <p>The inverse of one block contains time-domain alias terms created by folding samples together. In the overlap, the two weighted inverse blocks carry opposite copies of these terms. Adding the blocks cancels the folded terms and combines the wanted samples with unity gain. With the symmetric sine window <var>w</var>[<var>n</var>] = sin(π(<var>n</var> + ½)/(2<var>N</var>)) applied in both passes, <var>w</var>[<var>n</var>]² + <var>w</var>[<var>n</var> + <var>N</var>]² = 1 for the overlapping halves. This is <strong>time-domain aliasing cancellation</strong> (TDAC). <a href="https://doi.org/10.1109/TASSP.1986.1164954">Princen and Bradley, IEEE Transactions on Acoustics, Speech, and Signal Processing 34(5), 1986, pp. 1153–1161</a> · <a href="https://doi.org/10.1109/ICASSP.1987.1169405">Princen et al. (1987)</a></p>
+        <p>The lab’s analysis sums windowed PCM against cos[(π/<var>N</var>)(<var>n</var> + ½ + <var>N</var>/2)(<var>k</var> + ½)] over the 2<var>N</var> sample positions. Synthesis sums the <var>N</var> coefficients against the same cosines with a factor of 2/<var>N</var>, then applies the sine window again. At 8 kHz with an advance of 64 samples, each window spans 16 ms and represents 8 ms of new PCM. For each overlapping output interval, the later block requires one further 8 ms hop of input. This lookahead is one part of the delay of a streaming implementation. <a href="https://doi.org/10.1109/ICASSP.1987.1169405">Princen et al. (1987)</a></p>
+        <MdctLab />
+        <p>The first window begins one hop before sample zero. The model uses zeros outside the 613-sample record and retains only the original interval after synthesis. A partial last hop still receives both contributions. Sending only one inverse block’s output at either edge would leave uncanceled alias terms and alter the amplitude. Quantization rounds each signed coefficient to a multiple of the chosen step before the inverse.</p>
+        <p>Choose Impulse and inspect sample 306. With quantization off, predict what happens to the extra terms in the two synthesis traces after addition. Then try a quantization step of 1.</p>
+        <details className="audio-exercise">
+          <summary>Reveal what survives the overlap</summary>
+          <p>The extra terms cancel in the sum and the original impulse returns at 0.60 FS, up to floating-point error. Rounding changes the inverse-block contributions and leaves reconstruction error. Check the maximum error across the retained record as well as the selected sample.</p>
+        </details>
+      </AudioSection>
+
+      <AudioSection id="dynamics" title="Shape dynamics while preserving transients">
+        <p>A downward compressor reduces gain above its threshold. With a hard knee and ratio 4:1, an input rising 12 dB above a −18 dBFS threshold settles 3 dB above it, or −15 dBFS before makeup. A soft knee blends the slopes around the threshold. The lab applies the quadratic knee over a span of half the knee width on each side. Makeup gain shifts all outputs by the same dB. <a href="https://aes.org/publications/elibrary/elibrary-page/?id=16354">Giannoulis, Massberg, and Reiss, JAES 60(6), 399–408 (2012), §§2.1–2.3</a></p>
+        <p>This feed-forward model first computes target gain from the current peak level, then smooths the gain in dB. If the target calls for more reduction it uses the attack time constant. If it calls for less, it uses release. Each update moves by 1 − exp(−Δ<var>t</var>/<var>τ</var>) of the remaining difference, with Δ<var>t</var> and <var>τ</var> in the same units. That moves about 63.2% toward a held target over one time constant. A short impulse can pass mostly intact with a slow attack, and a short release can make the level jump between peaks. Other dynamics processors choose different detectors and time conventions. <a href="https://aes.org/publications/elibrary/elibrary-page/?id=16354">Giannoulis et al. (2012), §§2.3–2.4</a></p>
+        <DynamicsLab />
+        <p>A limiter aims to enforce a ceiling, often using a very high ratio. Attack lag can still let a peak through. A lookahead design delays programme samples long enough for the detector to act ahead of a transient, and a true-peak design estimates levels between samples. A gate attenuates signals <em>below</em> its threshold. A hold interval or separate open and close thresholds can reduce repeated toggles near the boundary. The lab models a compressor with smoothed gain and no lookahead. <a href="https://aes.org/publications/elibrary/elibrary-page/?id=16354">Giannoulis et al. (2012), compressor gain behavior</a> · <a href="https://www.itu.int/rec/R-REC-BS.1770-5-202311-I/en">ITU-R BS.1770-5, Annex 2</a></p>
+      </AudioSection>
+
+      <AudioSection id="practice" title="Predict steady gain and a transient’s peak">
+        <p>At the default −18 dBFS threshold and 4:1 ratio, predict the steady output for a −2 dBFS input and no makeup. Then predict whether the first millisecond at 150 ms will be near that steady value with a 30 ms attack. Check the static inspector and the time trace before revealing the answer.</p>
+        <details className="audio-exercise">
+          <summary>Reveal the steady level and first attack step</summary>
+          <p>The 16 dB excess becomes 4 dB, so the steady output is −14 dBFS. The target gain is −12 dB. After one 1 ms update from unity, the applied gain is (1 − exp(−1/30)) × (−12 dB) ≈ −0.39 dB, so the transient initially reaches about −2.39 dBFS. Set Attack to 0 ms to apply the target on that first update.</p>
+        </details>
+      </AudioSection>
+    </>
+  )
+}

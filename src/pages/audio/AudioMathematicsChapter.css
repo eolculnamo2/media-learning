@@ -1,0 +1,200 @@
+.audio-math-chapter {
+  min-width: 0;
+}
+
+.audio-math-chapter .audio-section + .audio-section {
+  margin-top: 44px;
+}
+
+.audio-math-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px 24px;
+  padding-left: 20px;
+  margin: 0 0 32px;
+}
+
+.audio-formula-entry {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.audio-formula-entry h3 {
+  color: var(--text-h);
+  scroll-margin-top: calc(var(--audio-primary-nav-height) + var(--audio-mobile-nav-height) + 13px);
+  margin: 0 0 9px;
+  font-size: 1.3rem;
+}
+
+.audio-formula-entry h3:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.audio-math-equation {
+  font-size: 1rem;
+}
+
+.audio-math-notes, .audio-math-worked, .audio-math-result dl {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.audio-math-notes > div, .audio-math-worked > div, .audio-math-result dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 6px 16px;
+}
+
+.audio-math-chapter dt {
+  font-weight: 650;
+}
+
+.audio-math-chapter dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.audio-math-calculator, .audio-math-plot {
+  background: var(--audio-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: clamp(12px, 2vw, 20px);
+  margin: 18px 0 0;
+}
+
+.audio-math-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 12px;
+}
+
+.audio-math-fields label {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.audio-math-fields :is(input, select), .audio-math-calculator button {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+  min-height: 40px;
+  font: inherit;
+}
+
+.audio-math-fields :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.audio-math-calculator button {
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.audio-math-result {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.audio-math-result dl {
+  margin: 0;
+}
+
+.audio-math-plot figcaption {
+  font-weight: 650;
+}
+
+.audio-math-legend, .audio-math-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.audio-math-plot [data-series="fixed"] {
+  --series: var(--audio-encoded);
+}
+
+.audio-math-plot [data-series="timeline"] {
+  --series: var(--audio-pcm);
+}
+
+.audio-math-legend span::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 18px;
+  border-top: 3px solid var(--series);
+  margin-right: 5px;
+}
+
+.audio-math-legend span[data-series="timeline"]::before {
+  border-top-style: dashed;
+}
+
+.audio-math-plot svg {
+  display: block;
+  width: min(100%, 720px);
+  height: auto;
+}
+
+.audio-math-plot svg text {
+  fill: var(--text);
+  font-size: 12px;
+}
+
+.audio-math-plot .audio-math-gridline line {
+  stroke: var(--border);
+}
+
+.audio-math-plot path {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2;
+}
+
+.audio-math-plot path[data-series="timeline"] {
+  stroke-dasharray: 5 3;
+}
+
+.audio-math-plot circle {
+  fill: var(--series);
+}
+
+.audio-math-chapter summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.audio-math-plot table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.audio-math-plot :is(th, td) {
+  overflow-wrap: anywhere;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 550px) {
+  .audio-math-notes > div, .audio-math-worked > div, .audio-math-result dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+  }
+}

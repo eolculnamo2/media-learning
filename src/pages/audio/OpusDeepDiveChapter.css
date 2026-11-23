@@ -1,0 +1,179 @@
+.opus-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  min-width: 0;
+}
+
+.opus-lab {
+  --opus-metadata: #c2a6f4;
+  --opus-payload: #48b8f1;
+  --opus-pcm: #60c9a4;
+  --opus-trim: #f4bb6b;
+  --opus-fault: #ff8290;
+  display: grid;
+  gap: .8rem;
+  min-width: 0;
+  padding: clamp(.7rem, 2vw, 1.2rem);
+  border: 1px solid var(--border, #374151);
+  border-radius: .65rem;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.opus-lab p, .opus-lab ul, .opus-lab dl {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.opus-controls, .opus-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: .75rem 1rem;
+  align-items: center;
+}
+
+.opus-lab label {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.opus-lab .opus-checkbox {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+}
+
+.opus-lab select, .opus-lab textarea, .opus-lab input[type="file"], .opus-lab input[type="range"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.opus-lab textarea, .opus-toc code, .opus-readout dd {
+  font-family: monospace;
+  font-size: .94rem;
+}
+
+.opus-lab select, .opus-lab textarea, .opus-lab button {
+  padding: .42rem .55rem;
+  color: inherit;
+  background: var(--bg-secondary, #202733);
+  border: 1px solid var(--border, #576477);
+  border-radius: .35rem;
+}
+
+.opus-lab button {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.opus-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.opus-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.opus-table-scroll th, .opus-table-scroll td {
+  padding: .45rem .65rem;
+  border-bottom: 1px solid var(--border, #374151);
+  text-align: left;
+  vertical-align: top;
+}
+
+.opus-table-scroll thead {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.opus-toc {
+  display: grid;
+  gap: .35rem;
+}
+
+.opus-toc > div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) 4.5rem minmax(7rem, 1.5fr);
+  align-items: center;
+  gap: .35rem;
+}
+
+.opus-toc code {
+  color: var(--opus-metadata);
+  letter-spacing: .1em;
+}
+
+.opus-chart {
+  width: 100%;
+  display: block;
+}
+
+.opus-chart text {
+  fill: currentColor;
+  font-size: 16px;
+}
+
+.opus-segment {
+  stroke: #202733;
+  stroke-width: 1px;
+}
+
+.opus-track { fill: color-mix(in srgb, currentColor 12%, transparent); }
+.opus-pcm { fill: var(--opus-pcm); }
+.opus-payload { fill: var(--opus-payload); }
+.opus-metadata { fill: var(--opus-metadata); }
+.opus-trim { fill: var(--opus-trim); }
+.opus-fault { fill: var(--opus-fault); }
+.opus-cursor { stroke: currentColor; stroke-width: 2; }
+.opus-error { color: var(--opus-fault); }
+
+.opus-result, .opus-readout {
+  padding: .55rem .7rem;
+  border: 1px solid var(--border, #374151);
+  border-radius: .35rem;
+  overflow-wrap: anywhere;
+}
+
+.opus-readout dd {
+  margin: .2rem 0 0;
+}
+
+.opus-note, .opus-legend {
+  font-size: .9rem;
+}
+
+.opus-legend {
+  display: flex;
+  gap: .4rem 1rem;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+}
+
+.opus-legend li::before {
+  content: '';
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  margin-inline-end: .35em;
+  border-radius: .12em;
+  background: var(--opus-key);
+}
+
+.opus-key-pcm { --opus-key: var(--opus-pcm); }
+.opus-key-payload { --opus-key: var(--opus-payload); }
+.opus-key-metadata { --opus-key: var(--opus-metadata); }
+.opus-key-trim { --opus-key: var(--opus-trim); }
+.opus-key-fault { --opus-key: var(--opus-fault); }
+
+@media (max-width: 480px) {
+  .opus-toc > div {
+    grid-template-columns: minmax(4.5rem, 1fr) 3.1rem minmax(5.5rem, 1.2fr);
+    font-size: .85rem;
+  }
+}

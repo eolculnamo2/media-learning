@@ -1,0 +1,85 @@
+.audio-pcm-lab {
+  --adc-error: var(--audio-transport);
+  --adc-alias: var(--audio-encoded);
+  --adc-reconstruction: var(--audio-packaged);
+  margin: 13px 0;
+  padding: clamp(12px, 2.5vw, 21px);
+}
+
+.audio-pcm-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
+  gap: 11px 15px;
+}
+.audio-pcm-controls label {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-h);
+  font-weight: 650;
+}
+.audio-pcm-controls select,
+.audio-pcm-controls input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 5px 7px;
+}
+.audio-pcm-controls input[type="range"] {
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+}
+.audio-pcm-controls span { font-weight: 400; font-variant-numeric: tabular-nums; }
+.audio-pcm-controls .audio-pcm-checkbox {
+  display: flex;
+  gap: 8px;
+  align-self: center;
+  align-items: center;
+  min-height: 38px;
+}
+.audio-pcm-checkbox input { margin: 0; accent-color: var(--accent); }
+.audio-pcm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.audio-pcm-actions button { min-height: 38px; padding: 5px 9px; }
+.audio-adc-figure { margin: 0; }
+.audio-adc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 13px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+}
+.audio-adc-legend li { display: flex; align-items: center; gap: 5px; }
+.audio-adc-key { width: 16px; border-top: 2px solid; }
+.audio-adc-key.input { color: var(--audio-physical); }
+.audio-adc-key.reconstruction { color: var(--adc-reconstruction); border-top-style: dashed; }
+.audio-adc-key.alias { color: var(--adc-alias); border-top-style: dotted; }
+.audio-adc-key.error { color: var(--adc-error); }
+.audio-adc-key.measured,
+.audio-adc-key.quantized { width: 8px; height: 8px; }
+.audio-adc-key.measured { border: 1.5px solid var(--audio-physical); border-radius: 100%; }
+.audio-adc-key.quantized { border: 0; background: var(--audio-pcm); }
+.audio-adc-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background-color: var(--audio-surface); }
+.audio-adc-plot { display: block; width: min(100%, 720px); min-width: 410px; fill: var(--text-h); font-size: 14px; }
+.audio-adc-plot path { fill: none; stroke-width: 1.65px; }
+.audio-adc-input, .audio-adc-measured { stroke: var(--audio-physical); }
+.audio-adc-reconstruction { stroke: var(--adc-reconstruction); stroke-dasharray: 6 3; }
+.audio-adc-alias { stroke: var(--adc-alias); stroke-dasharray: 2 3; }
+.audio-adc-selection { stroke: var(--text); stroke-opacity: 0.45; }
+.audio-adc-measured { fill: none; stroke-width: 1.4; }
+.audio-adc-quantized { fill: var(--audio-pcm); }
+.audio-adc-quantized[data-clipped="true"] { stroke: var(--adc-error); stroke-width: 1.7; }
+.audio-adc-error { stroke: var(--adc-error); }
+.audio-adc-error-point { fill: var(--adc-error); }
+.audio-adc-figure figcaption { margin: 7px 0 10px; font-size: 0.79rem; }
+.audio-pcm-inspect, .audio-pcm-output { display: block; }
+.audio-pcm-inspect { font-weight: 650; color: var(--text-h); }
+.audio-pcm-index { width: min(100%, 550px); min-height: 27px; margin: 0; }
+.audio-pcm-output { font-variant-numeric: tabular-nums; color: var(--text-h); }
+.audio-pcm-values .audio-math { margin-bottom: 0; }
+.audio-pcm-values p { margin-top: 9px; }
+.audio-pcm-values code { overflow-wrap: anywhere; }
+.audio-pcm-note { font-size: 0.88rem; }
