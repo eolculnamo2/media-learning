@@ -22,7 +22,16 @@ export function yCbCrToRgb([y, cb, cr]: YCbCr, matrix: Matrix): RGB {
 }
 export const limitedY = (full: number, depth = 8) => (16 * 2 ** (depth - 8) + full * 219 * 2 ** (depth - 8)) / (2 ** depth - 1)
 export const expandLimitedY = (code: number, depth = 8) => (code * (2 ** depth - 1) / 2 ** (depth - 8) - 16) / 219
-export const chromaDimensions = (width: number, height: number, sampling: Sampling): [number, number] =>
+export type Range = 'limited' | 'full'
+export function encodeLumaCode(value: number, range: Range, depth = 8) {
+  const scale = 2 ** (depth - 8)
+  return Math.round(range === 'full' ? value * (2 ** depth - 1) : (16 + 219 * value) * scale)
+}
+export function decodeLumaCode(code: number, range: Range, depth = 8) {
+  const scale = 2 ** (depth - 8)
+  return range === 'full' ? code / (2 ** depth - 1) : (code / scale - 16) / 219
+}
+export const chromaDimensions =(width: number, height: number, sampling: Sampling): [number, number] =>
   [sampling === '444' ? width : Math.ceil(width / 2), sampling === '420' ? Math.ceil(height / 2) : height]
 export function chromaIndex(x: number, y: number, width: number, height: number, sampling: Sampling) {
   const [cw] = chromaDimensions(width, height, sampling)

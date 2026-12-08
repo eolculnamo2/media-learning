@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { rgbToYCbCr, yCbCrToRgb, chromaDimensions, chromaIndex, frameLayout, frameBytes, limitedY, expandLimitedY, toneMap } from '../src/components/color/colorModel.ts'
+import { rgbToYCbCr, yCbCrToRgb, chromaDimensions, chromaIndex, frameLayout, frameBytes, limitedY, expandLimitedY, encodeLumaCode, decodeLumaCode, toneMap } from '../src/components/color/colorModel.ts'
 
 test('RGB ↔ Y′CbCr round trips under every matrix', () => {
   for (const matrix of ['bt601', 'bt709', 'bt2020']) for (const rgb of [[0,0,0],[1,1,1],[1,0,0],[0.13,0.7,0.91]]) {
@@ -29,6 +29,14 @@ test('limited range maps nominal luma black and white', () => {
   assert.ok(Math.abs(limitedY(1) - 235/255) < 1e-12)
   assert.ok(Math.abs(limitedY(1,10) - 940/1023) < 1e-12)
   for (const v of [0,.2,.5,1]) assert.ok(Math.abs(expandLimitedY(limitedY(v)) - v) < 1e-12)
+})
+test('range codes round trip and misreading range shifts black and white', () => {
+  assert.deepEqual([0, 1].map(v => encodeLumaCode(v, 'limited')), [16, 235])
+  assert.deepEqual([0, 1].map(v => encodeLumaCode(v, 'full')), [0, 255])
+  assert.deepEqual([0, 1].map(v => encodeLumaCode(v, 'limited', 10)), [64, 940])
+  for (const range of ['limited', 'full']) for (const v of [0, .25, 1]) assert.ok(Math.abs(decodeLumaCode(encodeLumaCode(v, range, 10), range, 10) - v) < 2e-3)
+  assert.ok(Math.abs(decodeLumaCode(16, 'full') - 16 / 255) < 1e-12)
+  assert.ok(decodeLumaCode(0, 'limited') < 0 && decodeLumaCode(255, 'limited') > 1)
 })
 test('educational tone curves are bounded, zero-preserving, and monotonic', () => {
   for (const strategy of ['clip','soft knee','compress']) {
